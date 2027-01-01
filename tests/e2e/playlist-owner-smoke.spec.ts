@@ -66,6 +66,7 @@ test.describe('playlist owner smoke', () => {
         ).toBeVisible();
       } else {
         await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+        await expect(dialog).toHaveCount(0);
       }
     }
     await page.setViewportSize({ width: 320, height: 900 });

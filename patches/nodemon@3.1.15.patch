@@ -1,5 +1,5 @@
 diff --git a/lib/monitor/run.js b/lib/monitor/run.js
-index 5fa7f45ad215c29c9591ac5b0b7a7fc094f7dec9..6d87d8026ee5afa348601f69e45c89346b0cb6da 100644
+index 5fa7f45..6d87d80 100644
 --- a/lib/monitor/run.js
 +++ b/lib/monitor/run.js
 @@ -520,8 +520,8 @@ bus.on('quit', function onQuit(code) {

@@ -1,6 +1,6 @@
 # Encrypted SQLite storage
 
-Mediavault uses `better-sqlite3-multiple-ciphers` **13.0.3** for its local encrypted SQLite database. The package bundles SQLite **3.53.4** and SQLite3MultipleCiphers **2.4.0**. Do not replace it with ordinary, unencrypted `better-sqlite3` or Node's built-in SQLite module.
+Mediavault uses `better-sqlite3-multiple-ciphers` **13.2.0** for its local encrypted SQLite database. The package bundles SQLite **3.54.1** and SQLite3MultipleCiphers **2.7.1**. Do not replace it with ordinary, unencrypted `better-sqlite3` or Node's built-in SQLite module.
 
 ## Encryption and durability
 
@@ -37,11 +37,9 @@ This application lock is process-local, not a distributed lock; SQLite file lock
 
 ## Runtime and distribution
 
-Version 13.0.3 bundles Node-API native binaries for supported platforms. Its glibc Linux binaries require **glibc 2.35 or newer**; use the approved Node 26 / Debian bookworm-or-newer runtime baseline and verify the native module inside the final image. Separate musl and ARM64 builds exist, but their availability does not substitute for testing a deployment target.
+Version 13.2.0 bundles Node-API native binaries for supported platforms. Its glibc Linux binaries require **glibc 2.35 or newer**; use the approved Node 26 / Debian bookworm-or-newer runtime baseline and verify the native module inside the final image. Separate musl and ARM64 builds exist, but their availability does not substitute for testing a deployment target.
 
 The driver and SQLite3MultipleCiphers are MIT-licensed; retain their copyright/license notices and all applicable bundled third-party notices in distributions. SQLite's upstream core is public domain. This choice does not require a commercial SQLite Encryption Extension license.
-
-The exact pinned driver has a narrow package-metadata patch exposing its own shipped TypeScript declarations through the exports map. The patch does not modify native code, cryptography, or the SQLite engine. Do not substitute a prerelease driver or handwritten broad declarations to bypass type resolution.
 
 ## Verification
 
@@ -50,9 +48,9 @@ Focused storage tests use fresh temporary workspaces and explicit test passphras
 ### Upstream references
 
 - [SQLite WAL-reset issue and fixed versions](https://www.sqlite.org/wal.html#walresetbug)
-- [Driver 13.0.3 release and native-platform requirements](https://github.com/m4heshd/better-sqlite3-multiple-ciphers/releases/tag/v13.0.3)
-- [Driver API and synchronous transaction restriction](https://github.com/m4heshd/better-sqlite3-multiple-ciphers/blob/v13.0.3/docs/api.md)
+- [Driver 13.2.0 release and native-platform requirements](https://github.com/m4heshd/better-sqlite3-multiple-ciphers/releases/tag/v13.2.0)
+- [Driver API and synchronous transaction restriction](https://github.com/m4heshd/better-sqlite3-multiple-ciphers/blob/v13.2.0/docs/api.md)
 - [ChaCha20-Poly1305 cipher parameters](https://utelle.github.io/SQLite3MultipleCiphers/docs/ciphers/cipher_chacha20/)
 - [SQLite3MC key API](https://utelle.github.io/SQLite3MultipleCiphers/docs/configuration/config_capi/)
-- [Driver license](https://github.com/m4heshd/better-sqlite3-multiple-ciphers/blob/v13.0.3/LICENSE)
-- [SQLite3MC license](https://github.com/utelle/SQLite3MultipleCiphers/blob/v2.4.0/LICENSE)
+- [Driver license](https://github.com/m4heshd/better-sqlite3-multiple-ciphers/blob/v13.2.0/LICENSE)
+- [SQLite3MC license](https://github.com/utelle/SQLite3MultipleCiphers/blob/v2.7.1/LICENSE)
