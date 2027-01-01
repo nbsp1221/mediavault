@@ -34,9 +34,11 @@ test('dirty editor Stay sends no logout; Discard sends one Framework POST and re
   await title.fill('Unsaved logout regression draft');
   await page.getByRole('button', { name: 'Account menu' }).click();
   await page.getByRole('menuitem', { name: 'Logout' }).click();
-  await expect(page.getByRole('dialog', { name: 'Discard unsaved changes?' })).toBeVisible();
+  const discardDialog = page.getByRole('dialog', { name: 'Discard unsaved changes?' });
+  await expect(discardDialog).toBeVisible();
   expect(logoutPosts).toBe(0);
   await page.getByRole('button', { name: 'Stay', exact: true }).click();
+  await expect(discardDialog).toHaveCount(0);
   await expect(title).toHaveValue('Unsaved logout regression draft');
   expect((await page.request.get('/api/auth/me')).status()).toBe(200);
   expect((await page.request.get(grant.urls.manifest, { headers: oldGrantHeaders })).status()).toBe(
@@ -47,12 +49,13 @@ test('dirty editor Stay sends no logout; Discard sends one Framework POST and re
   // Stay returns to the menu whose form remained mounted while navigation was blocked.
   await expect(page.getByRole('menuitem', { name: 'Logout' })).toBeVisible();
   await page.getByRole('menuitem', { name: 'Logout' }).click();
+  await expect(discardDialog).toBeVisible();
   const responsePromise = page.waitForResponse(
     (response) =>
       new URL(response.url()).pathname === '/api/auth/logout.data' &&
       response.request().method() === 'POST',
   );
-  await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
+  await discardDialog.getByRole('button', { name: 'Discard changes', exact: true }).click();
   expect((await responsePromise).status()).toBe(202);
   await expect(page).toHaveURL(/\/login$/);
   expect(logoutPosts).toBe(1);
