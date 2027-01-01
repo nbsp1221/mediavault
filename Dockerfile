@@ -1,6 +1,6 @@
-FROM node:26.13.0-bookworm-slim AS base
+FROM node:26.15.1-bookworm-slim AS base
 WORKDIR /app
-RUN npm install --global pnpm@12.16.1
+RUN npm install --global pnpm@12.31.0
 
 FROM base AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -15,7 +15,7 @@ RUN pnpm download:ffmpeg && pnpm download:shaka
 RUN pnpm build
 RUN pnpm prune --prod
 
-FROM node:26.13.0-bookworm-slim AS production
+FROM node:26.15.1-bookworm-slim AS production
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000

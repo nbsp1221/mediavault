@@ -158,7 +158,7 @@ describe('createPrimarySqliteDatabase', () => {
     const database = await open(await databasePath());
     await expect(
       database.prepare<{ version: string }>('SELECT sqlite_version() AS version').get(),
-    ).resolves.toEqual({ version: '3.53.4' });
+    ).resolves.toEqual({ version: '3.54.1' });
     await expect(database.prepare<{ chacha20: string }>('PRAGMA cipher').get()).resolves.toEqual({
       chacha20: 'chacha20',
     });

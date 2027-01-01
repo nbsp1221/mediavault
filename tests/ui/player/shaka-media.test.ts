@@ -139,7 +139,10 @@ describe('Shaka to Video.js track translation', () => {
     const nativeList = Object.assign(new EventTarget(), { 0: english, 1: spanish, length: 2 });
     Object.defineProperty(video, 'textTracks', { value: nativeList });
     expect(media.textTracks).toBe(nativeList);
-    const second = media.textTracks[1];
+    const second = media.textTracks?.[1];
+    if (!second) {
+      throw new Error('Expected forwarded native text track');
+    }
     second.mode = 'showing';
     expect(spanish.mode).toBe('showing');
     expect(second.cues).toBe(spanish.cues);

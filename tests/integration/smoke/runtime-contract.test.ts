@@ -3,12 +3,12 @@ import { describe, expect, test } from 'vitest';
 import { parseRuntimeContract, verifyRuntime } from '../../../scripts/verify-runtime.mts';
 
 const contract = {
-  engines: { node: '26.13.0' },
-  packageManager: 'pnpm@12.16.1',
+  engines: { node: '26.15.1' },
+  packageManager: 'pnpm@12.31.0',
 };
 
 describe('supported runtime contract', () => {
-  test.each([null, {}, { engines: { node: '26.13.0' }, packageManager: 'npm@11.0.0' }])(
+  test.each([null, {}, { engines: { node: '26.15.1' }, packageManager: 'npm@11.0.0' }])(
     'rejects malformed package contracts',
     (value) => {
       expect(() => parseRuntimeContract(value)).toThrow('pinned Node.js and pnpm runtime contract');
@@ -18,9 +18,9 @@ describe('supported runtime contract', () => {
   test('accepts the supported Node.js and pnpm pair', () => {
     expect(() =>
       verifyRuntime({
-        nodeVersion: '26.13.0',
+        nodeVersion: '26.15.1',
         packageManager: contract,
-        userAgent: 'pnpm/12.16.1 npm/? node/v26.13.0 linux x64',
+        userAgent: 'pnpm/12.31.0 npm/? node/v26.15.1 linux x64',
       }),
     ).not.toThrow();
   });
@@ -30,9 +30,9 @@ describe('supported runtime contract', () => {
       verifyRuntime({
         nodeVersion: '24.0.0',
         packageManager: contract,
-        userAgent: 'pnpm/12.16.1',
+        userAgent: 'pnpm/12.31.0',
       }),
-    ).toThrow('Node.js 26.13.0 is required; current version is 24.0.0.');
+    ).toThrow('Node.js 26.15.1 is required; current version is 24.0.0.');
   });
 
   test.each([undefined, 'npm/11.0.0', 'pnpm/12.0.0'])(
@@ -40,11 +40,11 @@ describe('supported runtime contract', () => {
     (userAgent) => {
       expect(() =>
         verifyRuntime({
-          nodeVersion: '26.13.0',
+          nodeVersion: '26.15.1',
           packageManager: contract,
           userAgent,
         }),
-      ).toThrow('Install dependencies with pnpm 12.16.1.');
+      ).toThrow('Install dependencies with pnpm 12.31.0.');
     },
   );
 
